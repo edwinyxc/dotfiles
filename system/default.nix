@@ -112,7 +112,7 @@ ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDpJVDT2BMmSpJ+VgP/IWaPYOOEeBvmu2GJ2n7hGmH6t
       manix # nix document helper
       toybox
       dict
-      hardinfo2
+      pandoc
   ];
 
   environment.etc."dict.conf".text = "server dict.org";

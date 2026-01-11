@@ -24,6 +24,7 @@
     #mako 
     #swayidle 
     waybar
+    hardinfo2
     xwayland-satellite # xwayland support
   ];
 
