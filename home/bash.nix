@@ -25,7 +25,6 @@
     programs.fzf = {
         enable = true;
         enableBashIntegration = true;
-        
     };
     
     programs.dircolors = {
@@ -60,6 +59,7 @@
             l  = "eza -l";
             la = "eza -la";
             tmux = "tmux -u";
+            vi = "vim";
 
             #Questionable ideas
             #find = "fd";

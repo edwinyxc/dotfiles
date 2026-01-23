@@ -10,7 +10,7 @@ in {
 
   environment.systemPackages = with pkgs; [ 
     (vim-full.customize {
-        name = "vi";
+        name = "vim";
         vimrcConfig.packages.myPlugins = with pkgs.vimPlugins; {
             start = [
                 #vim-nix
@@ -25,7 +25,7 @@ in {
                 ale
                 tagbar
                 vim-slime
-                    
+                vim-python-pep8-indent
 #        (PlugAndConfig fzf-mru-vim ''
 #        '')
 	    ];
@@ -37,6 +37,9 @@ in {
 if executable('rg')
   let g:gutentags_file_list_command = 'rg --files'
 endif
+
+" vim-python-pep8-indent
+let g:python_pep8_indent_hang_closing = 0
 
 "fzf.vim
 nnoremap <silent> <leader>b :Buffers<CR>
@@ -71,7 +74,7 @@ let g:ale_linters = {
 \   'nix': ['statix'],
 \}
 let g:ale_fixers = {
-\   'python': ['ruff'],
+\   'python': ['ruff', 'ruff_format'],
 \}
 
 " Automatically fix on save for specific file types
