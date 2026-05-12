@@ -61,13 +61,13 @@ in
     home.file.".vimrc".source = ../system/vimrc;
 
     # Wayland's initrc
-    #xdg.configFile."environment.d/50-initrc.conf".text = ''
-    #    PATH=$HOME/.npm-global/bin:$PATH
-    #'';
-
-    home.file.".npmrc".text = ''
-        prefix=$HOME/.npm-global
+    xdg.configFile."environment.d/50-initrc.conf".text = ''
+        PATH=$HOME/.npm-global/bin:$PATH
     '';
+    home.file.".npmrc".text = ''
+          prefix=${config.home.homeDirectory}/.npm-global
+    '';
+
     #xdg.configFile."zathura".source = ./zathurarc; -- use options instead
 
     # home.file.".xprofile"

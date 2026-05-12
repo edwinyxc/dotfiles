@@ -74,6 +74,11 @@ ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEaEvmx4mbWICWzGMQROcIrUrqZeeoP6P9Jpnrh5YO25
 ''
 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDpJVDT2BMmSpJ+VgP/IWaPYOOEeBvmu2GJ2n7hGmH6t ed@FARMWSL
 ''
+
+''
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG6xxgIMd4R3/lkRN7PufcOQgBjhLouVODx+gKK3WJ/+ ts-wsl
+''
+
     ];
   };
 
@@ -138,7 +143,10 @@ ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDpJVDT2BMmSpJ+VgP/IWaPYOOEeBvmu2GJ2n7hGmH6t
   services.openssh = {
     enable = true;
     ports = [22];
-    settings.PasswordAuthentication = false;
+    settings = {
+      PasswordAuthentication = false;
+      PermitRootLogin = "no";
+    };
   };
 
   nix = {
@@ -163,6 +171,13 @@ ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDpJVDT2BMmSpJ+VgP/IWaPYOOEeBvmu2GJ2n7hGmH6t
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
+
+  # Tailscale VPN
+  services.tailscale = {
+    enable = true;
+    openFirewall = true;
+    useRoutingFeatures = "client";
+  };
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;

@@ -43,6 +43,7 @@
 		PROMPT_COMMAND="history -a";
 		XDG_DATA_DIRS = "$XDG_DATA_DIRS:/usr/share:/var/lib/flatpak/exports/share:$HOME/.local/share/flatpak/exports/share";
                 #CONDA_VIRTUAL_ENV = "";
+                PATH="$HOME/.npm-global/bin:$PATH";
         };
 
         historySize = 10000;

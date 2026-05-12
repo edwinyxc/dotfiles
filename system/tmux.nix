@@ -1,5 +1,24 @@
 { config, pkgs, lib, ...}:
+let
+    tmux-bootstrap = pkgs.writeShellScriptBin "tmux-bootstrap" ''
+#!/usr/bin/env bash
+set -eu
 
+RESTORE_SH="${pkgs.tmuxPlugins.resurrect}/share/tmux-plugins/resurrect/scripts/restore.sh"
+RESURRECT_LAST="$HOME/.tmux/resurrect/last"
+
+${pkgs.tmux}/bin/tmux start-server
+
+if [ -f "$RESURRECT_LAST" ]; then
+    "$RESTORE_SH" || true
+fi
+
+# Keep tmux server alive even when no resurrect snapshot exists yet.
+if ! ${pkgs.tmux}/bin/tmux ls >/dev/null 2>&1; then
+    ${pkgs.tmux}/bin/tmux new-session -d -s main
+fi
+    '';
+in
 {
     programs.tmux = {
         enable = true;
@@ -118,5 +137,20 @@ set -g @continuum-save-interval '5'
 
     programs.bash.loginShellInit  = ''
     '';
+
+    systemd.services.tmux-server = {
+        description = "Start tmux server and restore sessions for user ed";
+        wantedBy = [ "multi-user.target" ];
+        after = [ "network-online.target" ];
+        wants = [ "network-online.target" ];
+        serviceConfig = {
+            Type = "oneshot";
+            RemainAfterExit = true;
+            User = "ed";
+            WorkingDirectory = "/home/ed";
+            Environment = "HOME=/home/ed";
+            ExecStart = "${tmux-bootstrap}/bin/tmux-bootstrap";
+        };
+    };
 
 }
