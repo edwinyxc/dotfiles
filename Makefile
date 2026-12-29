@@ -1,6 +1,6 @@
 HOST ?=
 
-.PHONY: check build switch wsl framework farmz
+.PHONY: check build switch wsl framework framework-minimal farmz
 
 check:
 	sudo nix flake check --no-build --no-update-lock-file
@@ -17,6 +17,9 @@ wsl:
 	$(MAKE) switch HOST=wsl
 
 framework:
+	$(MAKE) switch HOST=FW-i11-full
+
+framework-minimal:
 	$(MAKE) switch HOST=FW-i11
 
 farmz:

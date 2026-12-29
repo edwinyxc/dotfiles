@@ -1,6 +1,6 @@
 # NixOS dotfiles
 
-The default profiles are command-line systems. Each includes Tailscale, tmux,
+The minimal profiles are command-line systems. Each includes Tailscale, tmux,
 Codex CLI, Git, Vim, ripgrep and GNU Make. Host-specific hardware and networking
 live in `hosts/`. Shared settings live in `system/` and `home/`.
 
@@ -23,8 +23,12 @@ make build HOST=wsl
 make switch HOST=wsl
 ```
 
-Use `make switch HOST=wsl-full` for the larger WSL environment. The shortcuts
-`make wsl`, `make framework` and `make farmz` switch to the minimal profiles.
+On the Framework laptop, run `make framework` to switch to `FW-i11-full` with GNOME.
+Use `make framework-minimal` only for a command-line system without a desktop.
+
+`make wsl` and `make farmz` select their minimal profiles. Use
+`make switch HOST=wsl-full` for the larger WSL environment.
+
 To revert the last switch, run `sudo nixos-rebuild switch --rollback`.
 Rebuild commands use the pinned inputs in `flake.lock`.
 
