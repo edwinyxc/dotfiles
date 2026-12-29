@@ -7,11 +7,9 @@
     homeDirectory = "/home/${username}";
     stateVersion = "23.11";
     packages = lib.optional full pkgs.texliveFull;
-    file = lib.mkIf full {
-      ".vimrc".source = ../system/vimrc;
-      ".npmrc".text = "prefix=${config.home.homeDirectory}/.npm-global\n";
+    file.".npmrc" = lib.mkIf full {
+      text = "prefix=${config.home.homeDirectory}/.npm-global\n";
     };
-
   };
 
   programs = {

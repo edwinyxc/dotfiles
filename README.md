@@ -75,3 +75,38 @@ you need the latest changes. An empty server keeps the last nonempty snapshot.
 Run `tests/tmux-state.sh` as the regular user to exercise cold starts in an
 isolated systemd user service. It accepts a built NixOS system path as its
 optional argument and uses a temporary home and socket.
+
+## Vim
+
+Every profile loads `system/vimrc`. The full profiles append
+`system/vim-full.vim`. The Nix wrapper passes the generated file with `-u`,
+so these settings do not depend on a separate Home Manager `~/.vimrc`.
+There is no automatic sourcing of a project-local vimrc.
+
+| Keys | Action |
+| --- | --- |
+| Space f | Start `:find` with native path completion |
+| Space b | List buffers, then switch by number or partial name |
+| Space g | Start `:grep!` using ripgrep and the global quickfix list |
+| Space l | Start `:lgrep!` for the current window's location list |
+| [q / ]q / =q | Previous, next, open quickfix |
+| [l / ]l / =l | Previous, next, open the location list |
+| Space j / Space r | Show jumps or browse recent files without replacing search results |
+| Ctrl-O / Ctrl-I | Go back or forward in the jump list |
+| Space Space | Switch to the alternate buffer |
+| Space . | Set the window's working directory to the current file's directory |
+
+In a large tree, start with a path such as `:grep! -w kmalloc drivers/net/`.
+Use `:lgrep! -w kmalloc mm/` for a second search without disturbing the first.
+`:FindFile *.c` collects matching paths into a new quickfix list.
+`:colder` and `:cnewer` revisit previous searches. Vim writes persistent
+undo history under `~/.vim/undo/`.
+
+Full profiles retain clever-f, EasyAlign, VimTeX, Python indentation, ALE and
+fzf.vim. Use `:Files`, `:Buffers`, `:Rg` or `:History` (Space F) for fuzzy
+search. `:MakeTags` regenerates the current directory's tags file on demand.
+ALE shows Ruff and Statix diagnostics without LSP or replacing location lists.
+Run `:ALEFix` to explicitly fix and format Python. Saving preserves alignment.
+
+Run `tests/vim.sh` on a minimal profile or `tests/vim.sh vim full` on a full
+profile to exercise the mappings in a temporary project.

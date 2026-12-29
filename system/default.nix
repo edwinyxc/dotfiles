@@ -1,7 +1,7 @@
-{ pkgs, lib, username, full, ... }:
+{ pkgs, username, ... }:
 
 {
-  imports = [ ./tmux.nix ];
+  imports = [ ./tmux.nix ./vim.nix ];
 
   time.timeZone = "Australia/Sydney";
   i18n.defaultLocale = "en_AU.UTF-8";
@@ -18,9 +18,8 @@
     git
     gnumake
     ripgrep
-  ] ++ lib.optional (!full) vim;
+  ];
 
-  environment.variables.EDITOR = "vim";
   networking.firewall.enable = true;
   services.openssh = {
     enable = true;

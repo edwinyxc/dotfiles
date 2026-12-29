@@ -1,7 +1,6 @@
 { pkgs, ... }:
 
 {
-  imports = [ ./vim.nix ];
   environment.systemPackages = with pkgs; [
     wget curl unzip ouch usbutils pciutils nettools
     bat clang meson ninja man-pages tree zip

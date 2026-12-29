@@ -8,10 +8,6 @@
       url = "github:nix-community/NixOS-WSL";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    vimPlugins_fzf-mru-vim = {
-      url = "github:pbogut/fzf-mru.vim";
-      flake = false;
-    };
     dse-typewriter-font = {
       url = "github:dse/dse-typewriter-font";
       flake = false;

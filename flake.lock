@@ -112,24 +112,7 @@
         "dse-typewriter-font": "dse-typewriter-font",
         "home-manager": "home-manager",
         "nixos-hardware": "nixos-hardware",
-        "nixpkgs": "nixpkgs",
-        "vimPlugins_fzf-mru-vim": "vimPlugins_fzf-mru-vim"
-      }
-    },
-    "vimPlugins_fzf-mru-vim": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1669979726,
-        "narHash": "sha256-djJwy/yGoSgt+RUkMjkGTWowVjerawVg5Ng8+XtA3mc=",
-        "owner": "pbogut",
-        "repo": "fzf-mru.vim",
-        "rev": "5b47c29e66d0546000b2988c4c9dca53f3134f35",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pbogut",
-        "repo": "fzf-mru.vim",
-        "type": "github"
+        "nixpkgs": "nixpkgs"
       }
     }
   },
