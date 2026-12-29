@@ -1,5 +1,8 @@
 { pkgs, lib, ... }:
 
+let
+  terminal = pkgs.alacritty;
+in
 {
   services.xserver.enable = true;
   services.displayManager.gdm.enable = true;
@@ -13,6 +16,7 @@
   environment.gnome.excludePackages = [ pkgs.gnome-tour ];
 
   environment.systemPackages = with pkgs; [
+    terminal
     cheese
     gnome-music
     nerd-fonts.symbols-only
@@ -73,7 +77,7 @@
         };
         "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
           binding = "<Super>t";
-          command = "kitty";
+          command = lib.getExe terminal;
           name = "Open Terminal";
         };
         "org/gnome/settings-daemon/plugins/power" = {

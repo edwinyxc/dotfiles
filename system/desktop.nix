@@ -4,7 +4,6 @@
   imports = [ ./gnome.nix ];
 
   environment.systemPackages = with pkgs; [
-    alacritty
     ungoogled-chromium
     libreoffice
     p3x-onenote
