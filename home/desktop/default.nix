@@ -76,7 +76,7 @@
     '';
   };
 
-  home.packages = [ pkgs.pinta pkgs.wl-clipboard ];
+  home.packages = [ pkgs.wl-clipboard ];
 
   home.file.".icons/default".source =
     "${pkgs.numix-cursor-theme}/share/icons/Numix-Cursor";
