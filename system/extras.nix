@@ -3,7 +3,7 @@
 {
   environment.systemPackages = with pkgs; [
     wget unzip usbutils pciutils nettools
-    bat clang meson ninja man-pages tree zip
+    bat clang man-pages tree zip
     fastfetch tealdeer gitui gitg nodejs yarn rustup
     manix dict pandoc
   ];
