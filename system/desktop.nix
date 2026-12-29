@@ -4,40 +4,47 @@
 	services.xserver.enable = true;
 
 	imports = [ 
-                #./gnome.nix 
-                ./niri.nix 
+                ./gnome.nix 
+                #./niri.nix 
 		#./hyprland.nix 	
 	];
 
-	environment.systemPackages = with pkgs; [
-                alacritty
-		#crow-translate # 
-		#Desktop apps goes here
+        environment.systemPackages = with pkgs; [
+          alacritty
+          #crow-translate # 
+          #Desktop apps goes here
 
-		#google-chrome
-		ungoogled-chromium
-		libreoffice
-		#onlyoffice-bin # not good on xwayland scaling
+          #google-chrome
+          ungoogled-chromium
+          libreoffice
+          #onlyoffice-bin # not good on xwayland scaling
 
-                #mission-center
-                #neovide
-		p3x-onenote
-		#joplin-desktop
-		#motrix
-		#onedrivegui
-		pinta
-		zotero_7
-		plantuml-c4
+          #mission-center
+          #neovide
+          p3x-onenote
+          #joplin-desktop
+          #motrix
+          #onedrivegui
+          pinta
+          zotero_7
+          plantuml-c4
 
-                thunderbird
-
-		# evolution
-                #evolution
-		#evolution-ews
-	];
+          thunderbird
+          # evolution
+          #evolution
+          #evolution-ews
+        ];
 
         # XDG
-        #xdg.portal.enable = true;
+        xdg = {
+          portal = {
+            enable = true;
+            extraPortals = with pkgs; [
+              xdg-desktop-portal-wlr
+              xdg-desktop-portal-gtk
+            ];
+          };
+        };
 
 	# OneDrive
         #services.onedrive.enable = true;
@@ -61,4 +68,20 @@
 		#Note Repo
 		NOTES_DIR = "$HOME/OneDrive/notes";
 	};
+
+# ETCs
+        # Alacritty
+        #
+        environment.etc."alacritty.toml".text = ''
+[font]
+size=14
+
+[scrolling]
+history = 10000
+multiplier = 3
+
+[selection]
+save_to_clipboard = true
+        '';
+
 }

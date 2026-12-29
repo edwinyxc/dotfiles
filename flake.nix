@@ -86,9 +86,10 @@ outputs = {
 	self, nixpkgs, home-manager, ...
 } @inputs: let 
 username = "ed";
-overlay = import ./overlays {inherit inputs;};
+#overlay = import ./overlays/default.nix;
 nixosModules = []; #TODO
 homeModeuls = []; #TODO
+
 in { nixosConfigurations = {
 
 "wsl" = nixpkgs.lib.nixosSystem {
@@ -119,8 +120,8 @@ home-manager.nixosModules.home-manager {
 	system = "x86_64-linux";
 	specialArgs = { inherit inputs username;};
 	modules = [
-#(import ./overlays)
 # Framework i11 -- main config 
+(import ./overlays)
 ./hosts/FW-i11
 ./system
 ./system/fonts.nix

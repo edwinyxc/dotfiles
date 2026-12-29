@@ -49,9 +49,11 @@ in
 
       fontconfig = {
         defaultFonts = {
-          serif = [  "Noto Sans" ];
-          sansSerif = [ "Noto Serif" ];
-          monospace = [ "Anonymous Pro" ];
+          serif = [  "Noto Serif" ];
+          sansSerif = [ "Noto Sans" ];
+          monospace = [ "DSE Typewriter"];
+          #monospace = [ "Anonymous Pro" ];
+          #monospace = [ "Liberation Mono" ];
         };
       };
 
