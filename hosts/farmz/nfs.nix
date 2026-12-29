@@ -8,6 +8,7 @@
 
 	fileSystems."/export/EEGEyeNet" = {
 		device = "/home/ed/EEGEyeNet";
+		fsType = "none";
 		options = [ "bind" ];
 	};
 }

@@ -26,7 +26,6 @@
           #motrix
           #onedrivegui
           pinta
-          zotero_7
           plantuml-c4
 
           thunderbird
