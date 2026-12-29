@@ -1,21 +1,19 @@
-{ pkgs, lib, full, ... }:
+{ pkgs, full, ... }:
 
 let
-  editor = if full then pkgs.vim-full else pkgs.vim;
-  vim = editor.customize {
+  fullVim = pkgs.vim-full.customize {
     name = "vim";
     vimrcConfig = {
-      customRC = builtins.readFile ./vimrc
-        + lib.optionalString full (builtins.readFile ./vim-full.vim);
+      customRC = builtins.readFile ./vimrc + builtins.readFile ./vim-full.vim;
       packages.ed = {
-        start = lib.optionals full (with pkgs.vimPlugins; [
+        start = with pkgs.vimPlugins; [
           fzf-vim
           vimtex
           clever-f-vim
           vim-easy-align
           ale
           vim-python-pep8-indent
-        ]);
+        ];
         opt = [ ];
       };
     };
@@ -23,7 +21,8 @@ let
 in
 {
   environment.variables.EDITOR = "vim";
-  environment.systemPackages = [ vim ] ++ lib.optionals full [
+  environment.systemPackages = if !full then [ pkgs.vim ] else [
+    fullVim
     pkgs.statix
     pkgs.python311Packages.ruff
   ];

@@ -17,7 +17,7 @@ set path+=** wildmenu wildmode=longest:full
 set wildignore=*.o,*~,*.pyc,*/.git/*,*/.hg/*,*/.svn/*,*/.DS_Store
 
 " Keep undo files outside projects, with distinct names for identical basenames.
-let &undodir = expand('~/.vim/undo') .. '//'
+let &undodir = expand('~/.vim/undo') . '//'
 if !isdirectory(&undodir)
   silent! call mkdir(&undodir, 'p', 0700)
 endif
@@ -43,9 +43,9 @@ nnoremap <silent> ]b :bnext<CR>
 nnoremap <silent> =b :ls<CR>
 nnoremap <silent> \b :bdelete<CR>
 nnoremap <silent> <leader>. :lcd %:p:h<CR>
-nnoremap <leader>e :edit <C-R>=fnameescape(expand('%:p:h') .. '/')<CR>
-nnoremap <leader>te :tabedit <C-R>=fnameescape(expand('%:p:h') .. '/')<CR>
-cnoremap <C-E> <C-R>=fnameescape(expand('%:p:h') .. '/')<CR>
+nnoremap <leader>e :edit <C-R>=fnameescape(expand('%:p:h') . '/')<CR>
+nnoremap <leader>te :tabedit <C-R>=fnameescape(expand('%:p:h') . '/')<CR>
+cnoremap <C-E> <C-R>=fnameescape(expand('%:p:h') . '/')<CR>
 nnoremap <silent> =t :tabnew<CR>
 nnoremap <silent> \t :tabclose<CR>
 nnoremap <silent> [t :tabprevious<CR>
@@ -55,6 +55,11 @@ nnoremap <silent> ]t :tabnext<CR>
 if executable('rg')
   let &grepprg = "rg --vimgrep --smart-case --hidden --glob '!.git'"
   set grepformat=%f:%l:%c:%m
+elseif executable('grep')
+  let &grepprg = 'grep -rInH --exclude-dir=.git'
+  set grepformat=%f:%l:%m
+else
+  set grepprg=internal
 endif
 augroup ed_lists
   autocmd!
@@ -72,18 +77,32 @@ nnoremap <silent> ]l :lnext<CR>
 nnoremap <silent> =l :lopen<CR>
 nnoremap <silent> \l :lclose<CR>
 
-" Search filenames by glob, preserving spaces and previous quickfix lists.
-function! s:FindFiles(pattern) abort
-  let files = systemlist("rg --files --hidden -g " .. shellescape(a:pattern) .. " -g '!.git'")
-  if v:shell_error > 1
-    echoerr join(files, "\n")
-    return
-  endif
-  let items = map(files, {_, path -> #{filename: path, lnum: 1}})
-  call setqflist([], ' ', #{title: 'FindFile ' .. a:pattern, items: items})
-  cwindow
+" Treat each line as a literal path. Use :copen or :cfdo as the next stage.
+function! s:FileList(paths, title) abort
+  let items = []
+  let seen = {}
+  for path in a:paths
+    if !empty(path) && !has_key(seen, path)
+      let seen[path] = 1
+      call add(items, {'filename': path, 'lnum': 1})
+    endif
+  endfor
+  call setqflist([], ' ', {'title': a:title, 'items': items})
 endfunction
-command! -nargs=1 FindFile call <SID>FindFiles(<q-args>)
+command! -bar -range=% FileList call <SID>FileList(getline(<line1>, <line2>), 'FileList')
+
+function! s:FindFiles(pattern) abort
+  if executable('rg')
+    let paths = systemlist("rg --files --hidden -g " . shellescape(a:pattern) . " -g '!.git'")
+    if v:shell_error > 1
+      throw join(paths, "\n")
+    endif
+  else
+    let paths = filter(glob('**/' . a:pattern, 0, 1), 'filereadable(v:val)')
+  endif
+  call s:FileList(paths, 'FindFile ' . a:pattern)
+endfunction
+command! -bar -nargs=1 FindFile call <SID>FindFiles(<q-args>)
 if executable('ctags')
   command! MakeTags !ctags -R --exclude=.git .
 endif

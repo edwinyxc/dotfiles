@@ -78,16 +78,39 @@ optional argument and uses a temporary home and socket.
 
 ## Vim
 
-Every profile loads `system/vimrc`. The full profiles append
-`system/vim-full.vim`. The Nix wrapper passes the generated file with `-u`,
-so these settings do not depend on a separate Home Manager `~/.vimrc`.
-There is no automatic sourcing of a project-local vimrc.
+The minimal profiles install stock Vim. Home Manager links `system/vimrc`
+to `~/.vimrc`. On another Linux machine you can copy that single file to
+`~/.vimrc` or try it with `vim -u /path/to/vimrc`. No plugins are required.
+The full profiles use a Nix wrapper that appends `system/vim-full.vim` to
+the same file. Neither profile sources project-local vimrc files.
+
+### Working with file lists
+
+Pipe newline-separated paths to Vim. For example, list the C files containing
+a symbol in the current project.
+
+```sh
+rg -l -w 'old_name' -g '*.c' . | vim -
+```
+
+Edit the list as ordinary text, delete any unwanted paths, then use
+`:FileList | copen` to inspect the selection. `:FileList` accepts a range
+such as `:'<,'>FileList`, ignores empty lines and keeps the first occurrence
+of each path. Relative paths are resolved from Vim's working directory.
+Spaces are literal. Filenames containing newlines are unsupported.
+
+Run `:cfdo %s/\<old_name\>/new_name/ge` to change the selected buffers.
+Inspect them before running `:cfdo update` to write modified files.
+You can also start in Vim with `:FindFile *.c | copen`. Both commands create
+a new quickfix list, so `:colder` returns to the previous one.
+
+### Navigation
 
 | Keys | Action |
 | --- | --- |
 | Space f | Start `:find` with native path completion |
 | Space b | List buffers, then switch by number or partial name |
-| Space g | Start `:grep!` using ripgrep and the global quickfix list |
+| Space g | Start `:grep!` for the global quickfix list |
 | Space l | Start `:lgrep!` for the current window's location list |
 | [q / ]q / =q | Previous, next, open quickfix |
 | [l / ]l / =l | Previous, next, open the location list |
@@ -96,9 +119,10 @@ There is no automatic sourcing of a project-local vimrc.
 | Space Space | Switch to the alternate buffer |
 | Space . | Set the window's working directory to the current file's directory |
 
-In a large tree, start with a path such as `:grep! -w kmalloc drivers/net/`.
+Search uses ripgrep when installed, then recursive system grep. With neither
+available, use Vim's own pattern and file glob syntax, e.g. `:grep! needle **/*.c`.
+In a large tree with ripgrep or grep, specify a scope such as `:grep! -w kmalloc drivers/net/`.
 Use `:lgrep! -w kmalloc mm/` for a second search without disturbing the first.
-`:FindFile *.c` collects matching paths into a new quickfix list.
 `:colder` and `:cnewer` revisit previous searches. Vim writes persistent
 undo history under `~/.vim/undo/`.
 
