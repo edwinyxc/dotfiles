@@ -26,7 +26,7 @@
 		#motrix
 		#onedrivegui
 		pinta
-		zotero_7
+		# zotero  # Re-enable when its bundled Firefox ESR is supported.
 		plantuml-c4
 
                 thunderbird

@@ -74,7 +74,7 @@ in
   ];
 
 
-  systemd.sleep.extraConfig = "HibernateDelaySec=2h";
+  systemd.sleep.settings.Sleep.HibernateDelaySec = "2h";
 
 
   # This value determines the NixOS release from which the default
