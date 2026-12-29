@@ -1,62 +1,53 @@
-{ inputs, pkgs, lib, config, ...}:
-let 
-	dse-typewriter-font = pkgs.stdenvNoCC.mkDerivation {
-		name = "dse-typewriter-font";
-		dontConfigure = true;
-		src = inputs.dse-typewriter-font;
-		installPhase = ''
-mkdir -p $out/share/fonts/truetype
-cp $src/ttf/*.ttf $out/share/fonts/truetype/
-		'';
-		meta = {
-			description = "des-typewriter-font has the best taste!"; 
-			homepage = "https://github.com/dse/dse-typewriter-font";
-			license  = lib.licenses.ofl;
-		};
-	};
+{ inputs, pkgs, lib, ... }:
+
+let
+  dse-typewriter-font = pkgs.stdenvNoCC.mkDerivation {
+    name = "dse-typewriter-font";
+    dontConfigure = true;
+    src = inputs.dse-typewriter-font;
+    installPhase = ''
+      mkdir -p $out/share/fonts/truetype
+      cp $src/ttf/*.ttf $out/share/fonts/truetype/
+    '';
+    meta = {
+      description = "DSE Typewriter monospaced font";
+      homepage = "https://github.com/dse/dse-typewriter-font";
+      license = lib.licenses.ofl;
+    };
+  };
 in
 {
-    fonts = {
-        fontDir.enable = true;
-        enableGhostscriptFonts = true;
-        packages = with pkgs; [
+  fonts = {
+    fontDir.enable = true;
+    enableGhostscriptFonts = true;
 
-            dse-typewriter-font # TODO font-face name?
-            font-awesome
-            powerline-fonts
+    packages = with pkgs; [
+      dse-typewriter-font
+      font-awesome
+      powerline-fonts
 
-            # A sans-serif font metric-compatible with Microsoft Calibri 
-            carlito 
-            # A serif font metric-compatible with Microsoft Cambria
-            caladea
+      # Document fonts and metric-compatible alternatives.
+      carlito
+      caladea
+      vista-fonts
+      helvetica-neue-lt-std
+      liberation_ttf
 
-            vista-fonts
-            helvetica-neue-lt-std
+      noto-fonts
+      noto-fonts-cjk-serif
+      noto-fonts-cjk-sans
 
-            # "free" corefonts
-            liberation_ttf
+      ubuntu-classic
+      jetbrains-mono
+      anonymousPro
+      nerd-fonts.blex-mono
+      nerd-fonts.jetbrains-mono
+    ];
 
-            noto-fonts
-            noto-fonts-cjk-serif
-            noto-fonts-cjk-sans
-
-            ubuntu-classic
-            jetbrains-mono
-            anonymousPro
-            nerd-fonts.blex-mono
-            nerd-fonts.jetbrains-mono
-      ];
-
-      fontconfig = {
-        defaultFonts = {
-          serif = [  "Noto Serif" ];
-          sansSerif = [ "Noto Sans" ];
-          monospace = [ "DSE Typewriter"];
-          #monospace = [ "Anonymous Pro" ];
-          #monospace = [ "Liberation Mono" ];
-        };
-      };
-
+    fontconfig.defaultFonts = {
+      serif = [ "Noto Serif" ];
+      sansSerif = [ "Noto Sans" ];
+      monospace = [ "DSE Typewriter" ];
     };
-
+  };
 }
