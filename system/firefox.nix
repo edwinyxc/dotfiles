@@ -1,15 +1,9 @@
-{ config , pkgs , lib, ... }: 
+{ ... }:
 {
-
-environment.systemPackages = with pkgs; [ 
-    firefoxpwa 
-];
-
-  # firefox
-programs.firefox = {
-
+  programs.firefox = {
     enable = true;
     autoConfig = ''
+pref("browser.taskbarTabs.enabled", true);
 
 pref("apz.overscroll.enabled",                                     true);//NSS    [120]
 pref("general.smoothScroll.msdPhysics.continuousMotionMaxDeltaMS",   12);//NSS    [120]
@@ -63,9 +57,6 @@ pref("toolkit.scrollbox.verticalScrollDistance",                      3);//NSS  
 ///
 pref("browser.compactmode.show",                                   true);
     '';
-
-    # https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/fi/firefoxpwa/package.nix#L123
-    nativeMessagingHosts.packages = [ pkgs.firefoxpwa ];
   };
 
 #
