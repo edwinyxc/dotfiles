@@ -1,23 +1,23 @@
-TARGET_FRAMEWORK = FW-i11
-TARGET_WSL = wsl
-TARGET_FARMZ = farmz
-TARGET_DEFAULT = $(TARGET_FRAMEWORK)
+HOST ?=
 
-.PHONY: all test framework wsl
+.PHONY: check build switch wsl framework farmz
 
-all: 
-	sudo nixos-rebuild switch --flake .#$(TARGET_DEFAULT)  --upgrade
+check:
+	sudo nix flake check --no-build --no-update-lock-file
 
-framework:
-	sudo nixos-rebuild switch --flake .#$(TARGET_FRAMEWORK)  --upgrade
+build:
+	@test -n "$(HOST)" || { echo "Choose HOST=wsl, FW-i11, farmz or a -full profile"; exit 1; }
+	sudo nixos-rebuild build --flake .#$(HOST) --no-link
+
+switch:
+	@test -n "$(HOST)" || { echo "Choose HOST=wsl, FW-i11, farmz or a -full profile"; exit 1; }
+	sudo nixos-rebuild switch --flake .#$(HOST)
 
 wsl:
-	sudo nixos-rebuild switch --flake .#$(TARGET_WSL)  --upgrade
+	$(MAKE) switch HOST=wsl
+
+framework:
+	$(MAKE) switch HOST=FW-i11
 
 farmz:
-	sudo nixos-rebuild switch --flake .#$(TARGET_FARMZ)  --upgrade
-
-clean:
-	sudo nix store gc --debug
-	sudo nix-collect-garbage --delete-old
-
+	$(MAKE) switch HOST=farmz
