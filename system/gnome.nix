@@ -17,6 +17,13 @@ in
   # Avoid a conflict with TLP on the Framework.
   services.power-profiles-daemon.enable = false;
 
+  # GNOME already starts IBus. Keep Ice's dictionaries ahead of stock data.
+  i18n.inputMethod.ibus.engines = [
+    (pkgs.ibus-engines.rime.override {
+      rimeDataPkgs = [ pkgs.rime-ice pkgs.rime-data ];
+    })
+  ];
+
   programs.dconf.enable = true;
   programs.seahorse.enable = true;
   environment.gnome.excludePackages = [ pkgs.gnome-tour ];

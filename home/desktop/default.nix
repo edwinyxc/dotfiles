@@ -1,6 +1,22 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
+  dconf.settings."org/gnome/desktop/input-sources" = {
+    sources = with lib.gvariant; [
+      (mkTuple [ "xkb" "us" ])
+      (mkTuple [ "ibus" "rime" ])
+    ];
+    per-window = true;
+  };
+
+  # Only manage the schema selection. Rime writes its own user dictionaries.
+  xdg.configFile."ibus/rime/default.custom.yaml".text = ''
+    patch:
+      __include: rime_ice_suggestion:/
+      schema_list:
+        - schema: rime_ice
+  '';
+
   programs.zathura = {
     enable = true;
     extraConfig = ''
