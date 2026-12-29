@@ -11,6 +11,28 @@ set autoindent smartindent tabstop=8 shiftwidth=8 softtabstop=8
 set hlsearch incsearch ignorecase smartcase
 set scrolloff=3 sidescroll=10 showcmd
 set mouse=a
+
+" Only explicit "+ writes leave Vim. Let tmux send OSC 52 to its client.
+if exists('v:clipproviders') && !has('gui_running')
+  if !empty($TMUX) && executable('tmux')
+    function! s:CopyPlus(reg, type, lines) abort
+      let text = join(a:lines, "\n") .. (a:type ==# 'V' ? "\n" : '')
+      silent call system('tmux load-buffer -w -', text)
+      if v:shell_error
+        echoerr 'Could not copy to tmux'
+      endif
+    endfunction
+  elseif has('ttyout') && !has('clipboard') && exists('*base64_encode')
+    function! s:CopyPlus(reg, type, lines) abort
+      let data = str2blob(a:lines + (a:type ==# 'V' ? [''] : []))
+      call writefile(["\e]52;c;" .. base64_encode(data) .. "\x07"], '/dev/tty', 'b')
+    endfunction
+  endif
+  if exists('*s:CopyPlus')
+    let v:clipproviders['terminal'] = {'copy': {'+': function('s:CopyPlus')}}
+    set clipmethod^=terminal
+  endif
+endif
 set complete-=i
 set isfname-==
 set path+=** wildmenu wildmode=longest:full

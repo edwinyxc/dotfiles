@@ -25,10 +25,13 @@ in
     escapeTime = 0;
     historyLimit = 10000;
     plugins = lib.optionals full (with pkgs.tmuxPlugins; [
-      yank better-mouse-mode
+      better-mouse-mode
     ]);
     extraConfig = ''
       set -g mouse on
+      set -s set-clipboard external
+      bind -T copy-mode-vi y send-keys -X copy-selection-and-cancel
+      bind -T copy-mode-vi MouseDragEnd1Pane send-keys -X copy-selection-and-cancel
       set -g renumber-windows on
       bind c new-window -c "#{pane_current_path}"
       bind v split-window -h -c "#{pane_current_path}"

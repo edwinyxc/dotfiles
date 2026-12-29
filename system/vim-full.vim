@@ -16,7 +16,6 @@ colorscheme habamax
 set list
 let &listchars = 'tab:¦ '
 set nobackup nowritebackup noswapfile
-set clipboard+=unnamedplus
 set textwidth=80 colorcolumn=80 formatoptions=tcrqnb
 set spell spelllang=en_au
 set updatetime=300 completeopt=menu,menuone,longest,preview,popup

@@ -84,6 +84,19 @@ to `~/.vimrc`. On another Linux machine you can copy that single file to
 The full profiles use a Nix wrapper that appends `system/vim-full.vim` to
 the same file. Neither profile sources project-local vimrc files.
 
+### Copying between applications
+
+- Vim keeps ordinary yanks, deletes and puts local. Use `"+yy` for a line
+  or `"+y` on a visual selection to copy out.
+- Inside tmux, explicit copies update its buffer and request an OSC 52
+  clipboard write from the attached terminal. For terminal text use
+  Ctrl-b, `[`, Space, move, then `y`. Ctrl-b, `]` pastes the tmux buffer.
+- Outside tmux, Vim uses native clipboard support when built in. The
+  minimal terminal Vim sends OSC 52 directly. The terminal must allow
+  clipboard writes. Use the terminal paste shortcut (Ctrl-Shift-V in
+  Windows Terminal) to paste external text into Vim insert mode or Codex.
+  The OSC 52 provider does not read the system clipboard.
+
 ### Working with file lists
 
 Pipe newline-separated paths to Vim. For example, list the C files containing

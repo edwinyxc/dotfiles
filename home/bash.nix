@@ -16,8 +16,7 @@
   };
 
   home.packages = lib.optionals full (with pkgs; [
-    eza file jq wl-clipboard
-    universal-ctags
+    eza file jq universal-ctags
   ]);
   programs.fzf = {
     enable = full;

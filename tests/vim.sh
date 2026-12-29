@@ -8,7 +8,7 @@ root=$(mktemp -d -t vim-test.XXXXXXXX)
 trap 'rm -rf -- "$root"' EXIT
 export HOME=$root XDG_CONFIG_HOME=$root/config XDG_CACHE_HOME=$root/cache
 export XDG_STATE_HOME=$root/state XDG_DATA_HOME=$root/data TERM=xterm-256color
-unset VIMINIT EXINIT GVIMINIT VIM VIMRUNTIME
+unset VIMINIT EXINIT GVIMINIT VIM VIMRUNTIME TMUX TMUX_PANE
 export VIM_TEST_PROFILE=$profile
 test_path=$PATH
 if [[ $profile != full ]]; then
@@ -21,6 +21,18 @@ if [[ $profile == no-rg || $profile == vim-only ]]; then
   if [[ $profile == no-rg ]]; then
     ln -s "$(command -v grep)" "$test_path/grep"
   fi
+fi
+# Capture explicit clipboard writes without touching the real server or desktop.
+if [[ $profile == minimal || $profile == full ]]; then
+  mkdir "$root/bin"
+  cat > "$root/bin/tmux" <<'SH'
+#!/bin/sh
+[ "$*" = 'load-buffer -w -' ] || exit 1
+cat >> "$HOME/copied"
+SH
+  chmod +x "$root/bin/tmux"
+  export TMUX="$root/socket,0,0"
+  test_path="$root/bin:$PATH"
 fi
 mkdir -p "$root/project/src dir" "$root/project/.git"
 cd "$root/project"
@@ -121,6 +133,16 @@ try
   call assert_equal(saved, getqflist())
   FindFile *.missing
   call assert_equal([], getqflist())
+  if !empty($TMUX) && exists('v:clipproviders')
+    call assert_equal('terminal', v:clipmethod)
+    call assert_notmatch('unnamed', &clipboard)
+    enew!
+    call setline(1, ['中文', 'local'])
+    normal! "+yy
+    normal! jyyddp
+    normal! gg0v"+y
+    call assert_equal(['中文', '中'], readfile($HOME .. '/copied', 'b'))
+  endif
 catch
   call add(v:errors, v:throwpoint .. ': ' .. v:exception)
 endtry
