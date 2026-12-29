@@ -17,13 +17,11 @@ in
 
   environment.systemPackages = with pkgs; [
     terminal
-    cheese
     gnome-music
     nerd-fonts.symbols-only
     recursive
     gnome-frog
     remmina
-    gedit
     gnome-calculator
     gnome-calendar
     gnome-system-monitor
