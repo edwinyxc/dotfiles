@@ -1,4 +1,4 @@
-{ config, pkgs, lib, username, full, desktop, ... }:
+{ pkgs, lib, username, full, desktop, ... }:
 
 {
   imports = [ ./bash.nix ] ++ lib.optional desktop ./desktop;
@@ -9,9 +9,6 @@
     packages = lib.optional full pkgs.texliveFull;
     file.".vimrc" = lib.mkIf (!full) {
       source = ../system/vimrc;
-    };
-    file.".npmrc" = lib.mkIf full {
-      text = "prefix=${config.home.homeDirectory}/.npm-global\n";
     };
   };
 

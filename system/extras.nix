@@ -4,7 +4,7 @@
   environment.systemPackages = with pkgs; [
     wget unzip usbutils pciutils nettools
     bat clang man-pages tree zip
-    fastfetch tealdeer gitg nodejs rustup
+    tealdeer gitg
     manix dict pandoc
   ];
   environment.etc."dict.conf".text = "server dict.org";
