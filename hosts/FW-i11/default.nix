@@ -1,5 +1,5 @@
 # Framework intel 11th Gen Framework
-{ config, pkgs, ...}:
+{ config, pkgs, username, ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -10,6 +10,8 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "FARMFW"; # Define your hostname.
+  # Allow the workstation WSL key on this laptop only.
+  users.users.${username}.openssh.authorizedKeys.keyFiles = [ ./authorized_keys ];
 
   # Enable networking
   networking.networkmanager.enable = true;
