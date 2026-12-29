@@ -5,7 +5,7 @@
   environment.systemPackages = with pkgs; [
     wget curl unzip ouch usbutils pciutils nettools
     bat clang meson ninja man-pages tree zip
-    neofetch tealdeer gitui gitg nodePackages.npm yarn rustup
+    fastfetch tealdeer gitui gitg nodejs yarn rustup
     manix toybox dict pandoc
   ];
   environment.etc."dict.conf".text = "server dict.org";
