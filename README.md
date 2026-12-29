@@ -37,12 +37,41 @@ Rebuild commands use the pinned inputs in `flake.lock`.
 - When NixOS boots, systemd starts `tailscaled` and `tmux-server`. On WSL this
   happens when the distribution starts. On a new device, run `sudo tailscale up`
   once to sign in. The repository contains no Tailscale auth key.
-- Attach as `ed` with `tmux attach`. A fresh boot creates `main`. Use
-  `tmux new -As main` to recreate it if all sessions were closed. Rebuilding
-  leaves running sessions alone. The minimal profile does not restore processes
-  after shutdown.
+- Attach as `ed` with `tmux attach`. Rebuilding leaves running sessions alone.
+  When no snapshot exists the server creates `main`. If you close every
+  session, use `tmux new -As main` to create one again.
 - Run `codex --version` and `codex login` if needed. The x86-64 Linux CLI is
   pinned in `system/codex.nix`. Update its version and npm distribution
   integrity hash together. It does not require a global npm install.
 - Check services with `systemctl status tailscaled tmux-server`. Use
   `tailscale status` to verify connectivity and `tmux ls` to see sessions.
+
+## tmux persistence
+
+Every profile uses the same systemd units. `tmux-save.timer` saves changed
+layouts every minute even with no clients attached. `tmux-server` also saves
+before an orderly stop and restores on startup. Forced WSL shutdown or power
+loss can skip the last save. Run `tmux-state save` before shutting down if
+you need the latest changes. An empty server keeps the last nonempty snapshot.
+
+- **Save** with prefix + Ctrl-s. **Restore missing sessions** with prefix +
+  Ctrl-r or `tmux-state restore`. Existing sessions are skipped in full.
+- Snapshots under `~/.local/state/tmux/` contain directories, window names,
+  layout, focus, zoom and identifiable foreground Codex thread IDs. Up to
+  20 earlier versions are kept. Use `tmux-state restore /path/to/saved-N.json`
+  for a previous version. No terminal text or command history is captured.
+- After a reboot, panes start fresh shells. A locally identifiable Codex
+  thread reopens with `codex resume <UUID>` in its directory. Missing
+  directories fall back to home without launching Codex. Running tasks,
+  unsaved editor buffers and SSH connections cannot be reconstructed.
+- Import missing sessions from old Resurrect files with `tmux-state import`
+  (defaults to `~/.tmux/resurrect/last`) or `tmux-state import /path/to/file`.
+  This reads layout and directories only. Old backups are left in place.
+- If startup restore fails, automatic saves pause. Inspect
+  `journalctl -b -u tmux-server -u tmux-save`, recover any missing sessions,
+  then run `tmux-state save` to accept the current layout and resume saving.
+  Check scheduling with `systemctl list-timers tmux-save.timer`.
+
+Run `tests/tmux-state.sh` as the regular user to exercise cold starts in an
+isolated systemd user service. It accepts a built NixOS system path as its
+optional argument and uses a temporary home and socket.
