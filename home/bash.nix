@@ -17,7 +17,7 @@
 
   home.packages = lib.optionals full (with pkgs; [
     eza file jq wl-clipboard
-    tree-sitter universal-ctags
+    universal-ctags
   ]);
   programs.fzf = {
     enable = full;
