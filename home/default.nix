@@ -6,7 +6,6 @@
     inherit username;
     homeDirectory = "/home/${username}";
     stateVersion = "23.11";
-    packages = lib.optional full pkgs.texliveFull;
     file.".vimrc" = lib.mkIf (!full) {
       source = ../system/vimrc;
     };

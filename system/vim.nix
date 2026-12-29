@@ -8,7 +8,6 @@ let
       packages.ed = {
         start = with pkgs.vimPlugins; [
           fzf-vim
-          vimtex
           clever-f-vim
           vim-easy-align
           ale

@@ -10,8 +10,11 @@ live in `hosts/`. Shared settings live in `system/` and `home/`.
 | Framework 11th gen | `FW-i11` | `FW-i11-full` (includes the GNOME desktop) |
 | farmz | `farmz` | `farmz-full` |
 
-The full profiles add TeX Live, development tools, Vim plugins, shell utilities
-and tmux plugins. Use the full Framework profile to retain its graphical desktop.
+The full profiles add development tools, Vim plugins, shell utilities and
+tmux plugins. Use the full Framework profile to retain its graphical desktop.
+
+For LaTeX projects, add `pkgs.texliveFull` to the project's `mkShell` packages
+and use `nix develop`. For a one-off session, run `nix shell nixpkgs#texliveFull`.
 
 ## Build and switch
 
@@ -139,7 +142,7 @@ Use `:lgrep! -w kmalloc mm/` for a second search without disturbing the first.
 `:colder` and `:cnewer` revisit previous searches. Vim writes persistent
 undo history under `~/.vim/undo/`.
 
-Full profiles retain clever-f, EasyAlign, VimTeX, Python indentation, ALE and
+Full profiles retain clever-f, EasyAlign, Python indentation, ALE and
 fzf.vim. Use `:Files`, `:Buffers`, `:Rg` or `:History` (Space F) for fuzzy
 search. `:MakeTags` regenerates the current directory's tags file on demand.
 ALE shows Ruff and Statix diagnostics without LSP or replacing location lists.
