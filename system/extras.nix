@@ -5,7 +5,7 @@
     wget curl unzip ouch usbutils pciutils nettools
     bat clang meson ninja man-pages tree zip
     fastfetch tealdeer gitui gitg nodejs yarn rustup
-    manix toybox dict pandoc
+    manix dict pandoc
   ];
   environment.etc."dict.conf".text = "server dict.org";
   environment.pathsToLink = [ "/share/applications" "/share/xdg-desktop-portal" ];
