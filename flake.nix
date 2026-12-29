@@ -3,19 +3,10 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     NixOS-WSL = {
       url = "github:nix-community/NixOS-WSL";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    dms = {
-      url = "github:AvengeMedia/DankMaterialShell/stable";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-    vimPlugins_outline-nvim = {
-      url = "github:hedyhli/outline.nvim";
-      flake = false;
     };
     vimPlugins_fzf-mru-vim = {
       url = "github:pbogut/fzf-mru.vim";
@@ -28,10 +19,6 @@
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    firefox-gnome-theme = {
-      url = "github:rafaelmardojai/firefox-gnome-theme";
-      flake = false;
     };
   };
 
@@ -68,7 +55,6 @@
           ++ nixpkgs.lib.optionals desktop [
             ./system/desktop.nix
             ./system/firefox.nix
-            inputs.dms.nixosModules.dankMaterialShell
           ];
         };
     in
