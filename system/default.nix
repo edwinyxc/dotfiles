@@ -20,6 +20,9 @@
     ripgrep
   ];
 
+  # Otherwise Bash inherits NixOS's default "l" alias after removing the eza mapping.
+  programs.bash.shellAliases.l = null;
+
   networking.firewall.enable = true;
   services.openssh = {
     enable = true;
