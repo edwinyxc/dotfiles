@@ -2,6 +2,13 @@
 
 let
   terminal = pkgs.alacritty;
+  extensions = with pkgs.gnomeExtensions; [
+    user-themes
+    clipboard-history
+    appindicator
+    paperwm
+    caffeine
+  ];
 in
 {
   services.xserver.enable = true;
@@ -17,24 +24,14 @@ in
 
   environment.systemPackages = with pkgs; [
     terminal
-    gnome-music
     nerd-fonts.symbols-only
     recursive
     gnome-frog
     remmina
-    gnome-calculator
-    gnome-calendar
-    gnome-system-monitor
     gnome-tweaks
     dconf-editor
-  ] ++ (with pkgs.gnomeExtensions; [
-    clipboard-history
-    user-themes
     numix-cursor-theme
-    caffeine
-    paperwm
-    appindicator
-  ]);
+  ] ++ extensions;
 
   programs.dconf.profiles.user.databases = [
     {
@@ -83,16 +80,10 @@ in
           idle-dim = false;
         };
         "org/gnome/desktop/peripherals/keyboard" = {
-          delay = mkInt32 200;
-          repeat-interval = mkInt32 20;
+          delay = mkUint32 200;
+          repeat-interval = mkUint32 20;
         };
-        "org/gnome/shell".enabled-extensions = [
-          "user-theme@gnome-shell-extensions.gcampax.github.com"
-          "clipboard-history@alexsaveau.dev"
-          "appindicatorsupport@rgcjonas.gmail.com"
-          "paperwm@paperwm.github.com"
-          "caffeine@patapon.info"
-        ];
+        "org/gnome/shell".enabled-extensions = map (ext: ext.extensionUuid) extensions;
         "org/gnome/shell/extensions/user-theme".name = "";
       };
     }
