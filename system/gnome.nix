@@ -3,7 +3,6 @@
 let
   terminal = pkgs.alacritty;
   extensions = with pkgs.gnomeExtensions; [
-    user-themes
     clipboard-history
     appindicator
     paperwm
@@ -55,21 +54,6 @@ in
         "org/gnome/settings-daemon/plugins/media-keys".custom-keybindings = [
           "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
         ];
-        "org.gnome.desktop.wm.keybindings" = {
-          show-desktop = [ "<Super>d" ];
-          switch-to-workspace-1 = [ "<Shift><Super>1" ];
-          switch-to-workspace-2 = [ "<Shift><Super>2" ];
-          switch-to-workspace-3 = [ "<Shift><Super>3" ];
-          switch-to-workspace-4 = [ "<Shift><Super>4" ];
-          move-to-workspace-1 = [ "<Shift><Super>1" ];
-          move-to-workspace-2 = [ "<Shift><Super>2" ];
-          move-to-workspace-3 = [ "<Shift><Super>3" ];
-          move-to-workspace-4 = [ "<Shift><Super>4" ];
-          move-to-workspace-left = [ "<Shift><Control><Super>Left" ];
-          move-to-workspace-right = [ "<Shift><Control><Super>Right" ];
-          switch-to-workspace-left = [ "<Control><Super>Left" ];
-          switch-to-workspace-right = [ "<Control><Super>Right" ];
-        };
         "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
           binding = "<Super>t";
           command = lib.getExe terminal;
@@ -84,7 +68,6 @@ in
           repeat-interval = mkUint32 20;
         };
         "org/gnome/shell".enabled-extensions = map (ext: ext.extensionUuid) extensions;
-        "org/gnome/shell/extensions/user-theme".name = "";
       };
     }
   ];
