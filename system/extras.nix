@@ -5,7 +5,7 @@
     wget unzip usbutils pciutils nettools
     bat clang man-pages tree zip
     tealdeer gitg
-    manix dict pandoc
+    dict pandoc
   ];
   environment.etc."dict.conf".text = "server dict.org";
   environment.pathsToLink = [ "/share/applications" "/share/xdg-desktop-portal" ];
