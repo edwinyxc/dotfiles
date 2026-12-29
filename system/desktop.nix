@@ -8,7 +8,6 @@
     libreoffice
     p3x-onenote
     pinta
-    plantuml-c4
     thunderbird
   ];
 
