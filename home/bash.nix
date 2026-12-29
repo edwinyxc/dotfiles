@@ -16,7 +16,7 @@
   };
 
   home.packages = lib.optionals full (with pkgs; [
-    eza fd file httpie procs cheat jq wl-clipboard
+    eza file httpie procs cheat jq wl-clipboard
     tree-sitter universal-ctags
   ]);
   programs.fzf = {
