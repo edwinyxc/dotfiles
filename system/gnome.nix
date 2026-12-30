@@ -39,6 +39,11 @@ in
     numix-cursor-theme
   ] ++ extensions;
 
+  # The login screen has its own power policy, independent of the user session.
+  programs.dconf.profiles.gdm.databases = [
+    { settings."org/gnome/settings-daemon/plugins/power".sleep-inactive-ac-type = "nothing"; }
+  ];
+
   programs.dconf.profiles.user.databases = [
     {
       settings = with lib.gvariant; {
@@ -69,6 +74,7 @@ in
         "org/gnome/settings-daemon/plugins/power" = {
           ambient-enabled = false;
           idle-dim = false;
+          sleep-inactive-ac-type = "nothing";
         };
         "org/gnome/desktop/peripherals/keyboard" = {
           delay = mkUint32 200;

@@ -50,14 +50,18 @@
     #media-session.enable = true;
   };
 
-  # Suspend-then-hibernate 
-  services.logind = {
-    settings.Login = {
-      HandleLidSwitch = "suspend-then-hibernate";
-      HandlePowerKey = "suspend-then-hibernate";
-      IdleAction = "suspend-then-hibernate";
-      IdleActionSec = "5m";
-    };
+  # Let GNOME handle idle time by power source. logind's idle timer is global.
+  services.logind.settings.Login = {
+    IdleAction = "ignore";
+    HandleLidSwitchExternalPower = "lock";
+    HandleLidSwitch = "suspend-then-hibernate";
+    HandlePowerKey = "suspend-then-hibernate";
+  };
+
+  # Use the kernel's default suspend mode (s2idle on BIOS 03.19).
+  systemd.sleep.settings.Sleep = {
+    HibernateDelaySec = "2h";
+    HibernateOnACPower = false;
   };
 
   environment.systemPackages = with pkgs; [
@@ -66,9 +70,6 @@
       my-custom-scripts.power_now
       my-custom-scripts.charge_percentage
   ];
-
-
-  systemd.sleep.settings.Sleep.HibernateDelaySec = "2h";
 
 
   # This value determines the NixOS release from which the default
