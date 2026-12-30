@@ -34,7 +34,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
   };
 
   # Let GNOME handle idle time by power source. logind's idle timer is global.
