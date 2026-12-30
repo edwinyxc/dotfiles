@@ -10,7 +10,7 @@
   programs.nix-ld = {
     enable = full;
     libraries = with pkgs; [
-      glib zlib libGL fontconfig libx11 libxkbcommon freetype dbus
+      glib libGL fontconfig libx11 libxkbcommon freetype dbus
     ];
   };
 
