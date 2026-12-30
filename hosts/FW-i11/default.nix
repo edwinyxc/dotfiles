@@ -35,6 +35,9 @@
     pulse.enable = true;
   };
 
+  # The HDMI Expansion Card uses usbhid, which TLP excludes by default.
+  services.tlp.settings.USB_ALLOWLIST = "32ac:0002";
+
   # Let GNOME handle idle time by power source. logind's idle timer is global.
   services.logind.settings.Login = {
     IdleAction = "ignore";
