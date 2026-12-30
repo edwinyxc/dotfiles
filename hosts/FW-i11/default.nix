@@ -58,7 +58,6 @@
     in
     [
       pkgs.powertop
-      pkgs.parted
       battery.power_now
       battery.charge_percentage
     ];
