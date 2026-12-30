@@ -13,6 +13,7 @@ in
   services.xserver.enable = true;
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
+  services.gnome.localsearch.enable = false;
   services.flatpak.enable = true;
   # Avoid a conflict with TLP on the Framework.
   services.power-profiles-daemon.enable = false;
