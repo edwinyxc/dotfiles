@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ desktop, lib, pkgs, ... }:
 
 {
   environment.systemPackages = with pkgs; [
@@ -9,10 +9,13 @@
   ];
   environment.etc."dict.conf".text = "server dict.org";
   environment.pathsToLink = [ "/share/applications" "/share/xdg-desktop-portal" ];
-  programs.gnupg.agent = {
+
+  # GNOME uses gcr-ssh-agent. Keep GnuPG on the non-desktop full profiles.
+  programs.gnupg.agent = lib.mkIf (!desktop) {
     enable = true;
     enableSSHSupport = true;
   };
+
   services.xserver = {
     xkb = {
       layout = "us";
