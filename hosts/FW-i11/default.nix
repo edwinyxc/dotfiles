@@ -52,12 +52,16 @@
     HibernateOnACPower = false;
   };
 
-  environment.systemPackages = with pkgs; [
-      powertop
-      parted
-      my-custom-scripts.power_now
-      my-custom-scripts.charge_percentage
-  ];
+  environment.systemPackages =
+    let
+      battery = pkgs.callPackage ./battery-tools.nix { };
+    in
+    [
+      pkgs.powertop
+      pkgs.parted
+      battery.power_now
+      battery.charge_percentage
+    ];
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

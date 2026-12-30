@@ -43,7 +43,6 @@
             }
           ]
           ++ nixpkgs.lib.optional (host == "wsl") inputs.NixOS-WSL.nixosModules.wsl
-          ++ nixpkgs.lib.optional (host == "FW-i11") ./overlays
           ++ nixpkgs.lib.optional (host == "FW-i11")
             inputs.nixos-hardware.nixosModules.framework-11th-gen-intel
           ++ nixpkgs.lib.optional full ./system/extras.nix
