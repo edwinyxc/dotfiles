@@ -49,6 +49,8 @@ in
     description = "Persistent tmux server for ${username}";
     wantedBy = [ "multi-user.target" ];
     after = [ "local-fs.target" ];
+    # better-mouse-mode runs before any login shell sets PATH.
+    path = lib.optionals full [ pkgs.bash pkgs.gawk config.programs.tmux.package ];
     # Never terminate attached shells during a configuration switch.
     restartIfChanged = false;
     inherit environment;
