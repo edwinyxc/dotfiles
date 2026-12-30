@@ -35,6 +35,45 @@ Use `make framework-minimal` only for a command-line system without a desktop.
 To revert the last switch, run `sudo nixos-rebuild switch --rollback`.
 Rebuild commands use the pinned inputs in `flake.lock`.
 
+## Project environments
+
+Install the standalone generator once from this checkout with
+`nix profile add .#mkenv`. To try it without installing, run
+`nix run .#mkenv -- ~/work/example`.
+
+```sh
+mkenv ~/work/example
+cd ~/work/example
+nix-shell
+fhs ./program
+```
+
+`mkenv` without a path writes into the current directory. It checks all four
+targets before writing and refuses to replace files. The project uses the
+machine's `<nixpkgs>` and needs no Git checkout or link back to these dotfiles.
+For direnv, inspect `.envrc` and `shell.nix` before running `direnv allow`.
+
+Use `fhs` for an interactive FHS shell or `fhs COMMAND ...` for one command.
+Use `nix-ld ./program` for a single dynamically linked Linux executable.
+Neither requires changing the machine's loader. FHS exposes your files and
+is not a security boundary.
+
+Uncomment the switches you need in `shell.nix`, then re-enter the shell.
+No Python packages are installed automatically.
+
+- **venv** — run `python -m venv .venv` once and re-enter to activate it.
+- **mamba** — run `fhs micromamba create -y -n dev -c conda-forge python=3.11 pip`
+  once. Subsequent `fhs` commands activate this project's `.mamba/envs/dev`.
+  Choose one of venv and mamba. Install packages explicitly inside the
+  activated environment with `python -m pip install -r requirements.txt`.
+- **cuda** — expose the WSL GPU driver in `fhs` for prebuilt wheels.
+  **toolkit** also adds the CUDA 12 toolkit for compilation.
+- **runlog** — use `runlog train.py` or `fhs runlog train.py` for Micromamba.
+  Output goes to `logs/` and the terminal. For long runs enter the shell
+  inside a tmux pane, then detach the client.
+
+Run `tests/mkenv.sh` to check the generator in a temporary directory.
+
 ## First boot
 
 - When NixOS boots, systemd starts `tailscaled` and `tmux-server`. On WSL this

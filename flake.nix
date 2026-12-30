@@ -54,6 +54,8 @@
         };
     in
     {
+      packages.x86_64-linux.mkenv = nixpkgs.legacyPackages.x86_64-linux.callPackage ./tools/mkenv { };
+
       nixosConfigurations = {
         wsl = mkHost "wsl" false;
         FW-i11 = mkHost "FW-i11" false;
